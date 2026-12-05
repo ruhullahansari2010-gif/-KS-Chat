@@ -121,7 +121,7 @@ class StartActivity : BaseActivity() {
             5 -> {
                 Log.d(this, "init 5: check addresses")
                 if (Database.firstStart) {
-                    showMissingAddressDialog()
+                    continueInit()
                 } else {
                     continueInit()
                 }

@@ -106,7 +106,7 @@ class MainActivity : BaseActivity(), ServiceConnection {
 
     private fun showInvalidAddressSettingsWarning() {
         Handler(Looper.getMainLooper()).postDelayed({
-            val storedAddresses = Database.getSettings().addresses
+            val storedAddresses = Database.getSettings().getOwnContact().addresses
             val storedIPAddresses = storedAddresses.filter { AddressUtils.isIPAddress(it) }
             if (storedAddresses.isNotEmpty() && storedIPAddresses.isEmpty()) {
                 // ignore, we only have domains configured

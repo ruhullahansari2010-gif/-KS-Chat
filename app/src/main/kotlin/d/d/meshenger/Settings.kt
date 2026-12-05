@@ -47,7 +47,7 @@ class Settings {
     var addresses = mutableListOf<String>()
 
     fun getOwnContact(): Contact {
-        return Contact(username, publicKey, addresses)
+        val local = AddressUtils.collectAddresses().filter { (it.device.startsWith("wlan") || it.device.startsWith("ap") || it.device.startsWith("swlan") || it.device.startsWith("softap") || it.device.startsWith("p2p") || it.device.startsWith("eth")) && !it.address.contains(":") && AddressUtils.parseInetAddress(it.address)?.isSiteLocalAddress == true }.map { it.address }.distinct(); return Contact(username, publicKey, local)
     }
 
     fun destroy() {
