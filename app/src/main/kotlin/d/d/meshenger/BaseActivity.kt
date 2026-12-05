@@ -18,6 +18,12 @@ import androidx.appcompat.app.AppCompatDelegate
 */
 open class BaseActivity : AppCompatActivity() {
     private var currentTheme = R.style.AppTheme_SkyBlue
+    private var ksLanguage = "fa"
+
+    override fun attachBaseContext(newBase: Context) {
+        ksLanguage = KsLanguage.get(newBase)
+        super.attachBaseContext(KsLanguage.wrap(newBase))
+    }
 
     fun setDefaultNightMode(nightMode: String) {
         defaultNightMode = when (nightMode) {
@@ -50,6 +56,10 @@ open class BaseActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (ksLanguage != KsLanguage.get(this)) {
+            recreate()
+            return
+        }
         if (currentTheme != defaultThemeName) {
             currentTheme = defaultThemeName
             recreate()

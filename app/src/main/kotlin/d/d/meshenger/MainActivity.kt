@@ -196,7 +196,8 @@ class MainActivity : BaseActivity(), ServiceConnection {
             toolbarLabel.text = settings.username
         } else {
             // default
-            toolbarLabel.visibility = View.GONE
+            toolbarLabel.visibility = View.VISIBLE
+            toolbarLabel.text = getString(R.string.app_name)
         }
 
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->

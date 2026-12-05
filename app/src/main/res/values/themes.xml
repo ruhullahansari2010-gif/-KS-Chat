@@ -50,10 +50,17 @@
     </style>
 
     <style name="AppTheme.SkyBlue" parent="AppThemeBase">
+        <item name="android:windowBackground">@color/ks_window</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+        <item name="android:statusBarColor">#07515C</item>
+        <item name="android:navigationBarColor">#07515C</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
         <item name="android:colorPrimary">#006B76</item>
         <item name="android:colorPrimaryDark">#07515C</item>
         <item name="android:colorAccent">#006B76</item>
-        <item name="android:textColorSecondary">#07515C</item>
+        <item name="android:textColorSecondary">@color/ks_accent_text</item>
         <item name="android:buttonStyle">@style/ButtonColorSkyBlue</item>
 
         <item name="selectedColor">#006B76</item>

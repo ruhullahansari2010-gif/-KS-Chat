@@ -56,6 +56,22 @@
                 android:orientation="vertical">
 
                 <LinearLayout
+                    android:id="@+id/ks_language_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="18dp"
+                    android:orientation="horizontal"
+                    android:background="?attr/selectableItemBackground">
+                    <TextView android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:text="@string/ks_language"
+                        android:textColor="?android:textColorPrimary" android:textSize="18sp" />
+                    <TextView android:id="@+id/ks_language_value" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:textColor="?android:textColorSecondary"
+                        android:textSize="18sp" />
+                </LinearLayout>
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <LinearLayout
                     android:id="@+id/nameLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

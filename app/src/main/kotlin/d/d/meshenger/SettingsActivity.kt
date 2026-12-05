@@ -27,6 +27,20 @@ class SettingsActivity : BaseActivity(), ServiceConnection {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
         setTitle(R.string.title_settings)
+        findViewById<TextView>(R.id.ks_language_value).text = if (KsLanguage.get(this) == "en") "English" else "دری"
+        findViewById<View>(R.id.ks_language_row).setOnClickListener {
+            val selected = if (KsLanguage.get(this) == "en") 1 else 0
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(R.string.ks_choose_language)
+                .setSingleChoiceItems(arrayOf("دری", "English"), selected) { dialog, which ->
+                    val language = if (which == 1) "en" else "fa"
+                    dialog.dismiss()
+                    if (language != KsLanguage.get(this)) {
+                        KsLanguage.set(this, language)
+                        recreate()
+                    }
+                }.show()
+        }
 
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         toolbar.apply {

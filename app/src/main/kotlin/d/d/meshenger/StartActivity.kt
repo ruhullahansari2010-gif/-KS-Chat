@@ -133,6 +133,15 @@ class StartActivity : BaseActivity() {
                 // set in case we just updated the app
                 BootUpReceiver.setEnabled(this, settings.startOnBootup)
 
+                // Default to dark KS styling on first launch of this UI update.
+                val ui = getSharedPreferences("ks_ui", MODE_PRIVATE)
+                if (!ui.getBoolean("theme_initialized", false)) {
+                    if (settings.nightMode == "auto") {
+                        settings.nightMode = "on"
+                        Database.saveDatabase()
+                    }
+                    ui.edit().putBoolean("theme_initialized", true).apply()
+                }
                 // set theme
                 setDefaultThemeName(settings.themeName)
 
