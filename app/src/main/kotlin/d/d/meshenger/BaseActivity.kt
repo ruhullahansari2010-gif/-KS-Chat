@@ -56,6 +56,29 @@ open class BaseActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (javaClass.simpleName == "MainActivity") {
+            window.decorView.post {
+                val host = findViewById<android.view.ViewGroup>(android.R.id.content)
+                if (host is android.widget.FrameLayout && host.findViewWithTag<android.view.View>("ks_chat_shortcut") == null) {
+                    val density = resources.displayMetrics.density
+                    val shortcut = android.widget.TextView(this).apply {
+                        tag = "ks_chat_shortcut"
+                        text = if (KsLanguage.get(this@BaseActivity) == "en") "Chats" else "گفتگوها"
+                        textSize = 15f
+                        gravity = android.view.Gravity.CENTER
+                        setTextColor(android.graphics.Color.WHITE)
+                        setBackgroundResource(R.drawable.ks_button)
+                        elevation = 6f * density
+                        setOnClickListener { startActivity(android.content.Intent(this@BaseActivity, KsLocalChatActivity::class.java)) }
+                    }
+                    val lp = android.widget.FrameLayout.LayoutParams((106*density).toInt(), (52*density).toInt(), android.view.Gravity.BOTTOM or android.view.Gravity.LEFT)
+                    lp.leftMargin = (18*density).toInt()
+                    lp.bottomMargin = (20*density).toInt()
+                    host.addView(shortcut,lp)
+                }
+            }
+        }
+
         if (ksLanguage != KsLanguage.get(this)) {
             recreate()
             return

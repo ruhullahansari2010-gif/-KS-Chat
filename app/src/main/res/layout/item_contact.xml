@@ -1,28 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:minHeight="72dp"
-    android:background="@drawable/ks_contact_card">
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="68dp" android:background="@drawable/ks_contact_card">
 
-    <TextView
-        android:id="@+id/contact_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginVertical="10dp"
-        android:layout_alignParentStart="true"
-        android:textSize="20sp"
-        android:fontFamily="@font/poppins_regular"
-        android:textColor="?android:textColorPrimary" />
+    <TextView android:id="@+id/contact_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="20dp" android:layout_marginVertical="10dp" android:layout_alignParentStart="true" android:textSize="20sp" android:fontFamily="@font/poppins_regular" android:textColor="?android:textColorPrimary" />
 
-    <ImageView
-        android:id="@+id/contact_state"
-        android:contentDescription="@string/contact_state"
-        android:layout_width="18dp"
-        android:layout_height="18dp"
-        android:layout_alignParentEnd="true"
-        android:layout_centerVertical="true"
-        android:layout_margin="18dp" />
+    <ImageView android:id="@+id/contact_state" android:contentDescription="@string/contact_state" android:layout_width="18dp" android:layout_height="18dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:layout_margin="18dp" />
 
 </RelativeLayout>
